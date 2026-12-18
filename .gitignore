@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+
+# secrets : seul l'exemple (sans vraies valeurs) est versionné
+.env
+.env.*
+!.env.example
+
+# client Prisma généré (npx prisma generate)
+/src/generated/prisma
+
+# logs
+*.log

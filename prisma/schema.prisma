@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// mêmes valeurs que l'enum Role du domaine
+enum Role {
+  admin
+  organizer
+  participant
+}
+
+model User {
+  id        String  @id
+  email     String  @unique // la base refuse deux comptes avec le même email
+  password  String  // le hash bcrypt, jamais le mot de passe en clair
+  firstname String
+  lastname  String
+  role      Role
+  events    Event[]
+}
+
+model Category {
+  id     String  @id // ex. "tech", "music"
+  name   String
+  events Event[]
+}
+
+// une ligne de la table "Event" : mêmes champs que l'entité du domaine
+model Event {
+  id          String   @id
+  title       String
+  description String
+  startDate   DateTime
+  venueId     String
+  capacity    Int
+  price       Float
+  organizerId String
+  organizer   User     @relation(fields: [organizerId], references: [id])
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  imageUrl    String?
+  createdAt   DateTime
+  updatedAt   DateTime
+}
